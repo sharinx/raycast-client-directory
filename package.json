@@ -1,0 +1,105 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "client-directory",
+  "title": "Client Directory",
+  "description": "A searchable directory of clients and team members.",
+  "icon": "extension-icon.png",
+  "author": "lenazav",
+  "platforms": [
+    "Windows",
+    "macOS"
+  ],
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "mode": "view",
+      "name": "search-directory",
+      "title": "Search Directory",
+      "description": "Find clients and teammates",
+      "subtitle": "Client Directory",
+      "icon": "search-directory.png"
+    },
+    {
+      "mode": "view",
+      "name": "add-client",
+      "title": "Add Client",
+      "description": "Quickly add a new client entry",
+      "subtitle": "Client Directory",
+      "icon": "add-person.png"
+    },
+    {
+      "mode": "view",
+      "name": "export-clients",
+      "title": "Export Clients",
+      "description": "Export client list to CSV or JSON",
+      "subtitle": "Client Directory",
+      "icon": "export-folder.png"
+    },
+    {
+      "mode": "view",
+      "name": "import-clients",
+      "title": "Import Clients",
+      "description": "Import clients from CSV or JSON",
+      "subtitle": "Client Directory",
+      "icon": "import-folder.png"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "accounts",
+      "title": "Accounts",
+      "description": "Comma-separated list of accounts (e.g., Unilever,Nespresso)",
+      "type": "textfield",
+      "default": "PepsiCo,Nestlé,Coca-Cola Company,Unilever",
+      "required": false
+    },
+    {
+      "name": "departments",
+      "title": "Departments",
+      "description": "Comma-separated list of departments (e.g., Sales,Marketing,Operations)",
+      "type": "textfield",
+      "default": "Sales,Marketing,Operations,Finance",
+      "required": false
+    },
+    {
+      "name": "brands",
+      "title": "Brands",
+      "description": "Comma-separated list of brands (e.g., Lipton,Nespresso,Knorr)",
+      "type": "textfield",
+      "default": "Fanta,Nescafé,Oreo,Dove",
+      "required": false
+    },
+    {
+      "name": "markets",
+      "title": "Markets",
+      "description": "Comma-separated country codes (e.g., BE,NL,FR,DE,UK,IT,ES)",
+      "type": "textfield",
+      "default": "BE,NL,FR,DE,UK,IT,ES",
+      "required": false
+    }
+  ],
+  "tools": [],
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  },
+  "dependencies": {
+    "@raycast/api": "^1.103.0",
+    "@raycast/utils": "^2.2.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.0.4",
+    "@types/node": "22.19.17",
+    "@types/react": "19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  }
+}
